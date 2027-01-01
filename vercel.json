@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "mkdir -p retired && touch retired/index.html",
+  "outputDirectory": "retired",
+  "routes": [
+    {
+      "src": "/(.*)",
+      "methods": ["GET", "HEAD"],
+      "headers": { "Location": "https://nextme.one" },
+      "status": 308
+    },
+    {
+      "src": "/(.*)",
+      "headers": { "Location": "https://nextme.one", "Cache-Control": "no-store" },
+      "status": 303
+    }
+  ]
+}
